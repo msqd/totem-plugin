@@ -1,0 +1,6 @@
+{
+  "name": "totem",
+  "description": "The totem plugin",
+  "owner": { "name": "Makersquad" },
+  "plugins": [{ "name": "totem", "source": "./" }]
+}
