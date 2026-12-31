@@ -35,8 +35,8 @@ A totem that should exist, to walk through, follow or edit, and an id the server
 
 The answer of `manual` starts with a header. Its second line, `minimum plugin version <v>`, is the oldest plugin the
 server's manual works with. Yours is `version` in `${CLAUDE_SKILL_DIR}/../../.claude-plugin/plugin.json`. Older,
-number by number: say in one line to update the totem plugin, then go on. No such line (server 0.16 or earlier), or no
-such file: say nothing.
+number by number: say in one line to update the totem plugin, then go on. No such line (server 0.16), or no such
+file: say nothing.
 
 ## Scripts
 

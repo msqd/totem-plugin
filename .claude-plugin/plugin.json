@@ -1,6 +1,6 @@
 {
   "name": "totem",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Team rituals on a totem (recette, arbitrage, retro), through the totem MCP server",
   "author": { "name": "Makersquad" },
   "license": "MIT"
