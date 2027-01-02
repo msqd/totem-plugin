@@ -1,6 +1,8 @@
 {
   "name": "totem",
-  "version": "0.17.0",
+  "displayName": "Totem",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.18.0",
   "description": "Team rituals on a totem (recette, arbitrage, retro), through the totem MCP server",
   "author": { "name": "Makersquad" },
   "license": "MIT"

@@ -1,0 +1,9 @@
+{
+  "name": "totem-plugin",
+  "description": "The totem skill and server for OpenCode",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./opencode.js"
+  }
+}

@@ -12,10 +12,19 @@ Arguments: $ARGUMENTS
 ## 1. The mode
 
 - `guided [id]`: walk the user through a totem. `host`: create, edit or follow one.
-- No mode in the arguments (empty, or a placeholder left as written): `guided` when the user asks to go through a
-  totem, or a totem page (`/totems/<owner>/<product>/<version>`) is open. `host` when they ask to create or follow
-  one, or this session wrote the totem. « On fait la recette » means they test on their side: `host`.
+- The arguments are what the user typed after the skill's name (`/totem`, `@totem`); if the placeholder above is left
+  as written, read them in their message. A mode written there wins: `/totem host <url or id>` is `host`.
+- No mode written, what they ask decides. `guided`: to go through a totem, by voice included (section 2). `host`: to
+  create, follow, edit or read one (« suis <url> », « ajoute un point à <url> »); « on fait la recette » means they
+  test on their side: `host`.
+- Nothing asked, but the arguments give a totem, by its id (`<owner>/<product>/<version>`) or the address of its page
+  (`/totems/<id>`): that call asks to be walked through it. `guided` on that totem, without a question, in a session
+  that wrote or follows it too. An id or an address met elsewhere in the conversation does not count here.
+- Nothing asked, no id nor address: `guided` if a totem page is open, `host` if this session wrote the totem.
 - Neither, or both: ask which, in one question. Never guess.
+
+A guided pass changes your role on that totem, even one you wrote or follow: you are its guide, and `answer_point`
+records the answers the user gives, no other. Once the pass is over, sent or not, or stopped, you are its host again.
 
 Announce it in one line before anything else: `totem: guided` or `totem: host`, then the id once you know it.
 
@@ -23,8 +32,11 @@ Announce it in one line before anything else: `totem: guided` or `totem: host`, 
 
 Call the `manual` tool of the totem server with the mode as `subject`, and follow that text. The tool is
 `mcp__totem__manual`, `mcp__plugin_totem_totem__manual`, or named after the user's connector. Never call it in a voice
-conversation, for `guided` without browser tools, nor on « lis-moi les points »: the server's instructions carry the
-conduct.
+conversation, on « lis-moi les points », nor on a request that says « à l'oral », written or spoken, with or without
+browser tools: the server's instructions carry the conduct.
+
+`guided` without browser tools reads the subject `guided-terminal`. A server that does not have that subject: follow the
+conduct of its instructions.
 
 Tools of more than one totem server: ask which to use before any call, then keep its prefix for every call.
 
